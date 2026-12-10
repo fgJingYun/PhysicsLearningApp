@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,8 +23,31 @@
     </nav>
 
     <h1>第一章：大考題</h1>
-    </div>
-    </nav>
+
+    <section
+      class="question-card"
+      aria-labelledby="question-1-heading"
+      data-correct-answer="A"
+      data-explanation="（在此填入本題解說。）"
+    >
+      <h2 id="question-1-heading">題目 1</h2>
+      <p class="question-prompt">（在此填入題目文字。）</p>
+
+      <div class="answer-options" role="group" aria-label="選擇答案">
+        <button class="answer-button" type="button" data-answer="A" aria-pressed="false">A. （選項 A 文字）</button>
+        <button class="answer-button" type="button" data-answer="B" aria-pressed="false">B. （選項 B 文字）</button>
+        <button class="answer-button" type="button" data-answer="C" aria-pressed="false">C. （選項 C 文字）</button>
+        <button class="answer-button" type="button" data-answer="D" aria-pressed="false">D. （選項 D 文字）</button>
+      </div>
+
+      <p class="answer-feedback" role="status" aria-live="polite" hidden></p>
+
+      <section class="explanation-box" aria-labelledby="question-1-explanation-heading" hidden>
+        <h3 id="question-1-explanation-heading">解說</h3>
+        <p></p>
+      </section>
+    </section>
   </main>
+  <script src="../../../../scripts/answer-questions.js"></script>
 </body>
 </html>

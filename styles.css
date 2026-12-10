@@ -1,16 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Iansui&display=swap");
+
 :root {
   /* Shared colors and layout values can be adjusted here. */
   --color-text: #222;
-  --color-link: #0645ad;
+  --color-link: #222;
   --color-border: #ccc;
-  --color-button-background: #f2f2f2;
-  --color-button-border: #999;
+  --color-button-background: #cbdbe7;
+  --background-color: #9ab6cd;
   --content-width: 48rem;
   --space: 1rem;
 }
 
 * {
   box-sizing: border-box;
+  font-weight: 400;
 }
 
 body {
@@ -18,12 +21,21 @@ body {
   margin: 0 auto;
   padding: var(--space);
   color: var(--color-text);
-  font-family: sans-serif;
-  line-height: 1.5;
+  font-family: "Iansui", "Klee One", "BiauKai", "DFKai-SB", serif;
+  line-height: 1.75;
+  font-weight: 400;
+  background-image: radial-gradient(circle, #ffffff, var(--background-color));
 }
 
 a {
   color: var(--color-link);
+}
+
+.circle-gradient {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, var(--background-color));
 }
 
 .site-header,
@@ -43,7 +55,6 @@ a {
 }
 
 .site-title {
-  font-weight: bold;
   text-decoration: none;
 }
 
@@ -54,6 +65,21 @@ main {
 .breadcrumbs {
   margin-bottom: var(--space);
   font-size: 0.9rem;
+}
+
+/* Dashed border */
+hr.dashed {
+  border-top: 3px dashed #ffffff;
+}
+
+/* Dotted border */
+hr.dotted {
+  border-top: 3px dotted #ffffff;
+}
+
+/* Solid border */
+hr.solid {
+  border-top: 3px solid #bbb;
 }
 
 .chapter-list {
@@ -69,9 +95,13 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space);
-  padding: var(--space);
-  border: 1px solid var(--color-border);
+  gap: 20px;
+  padding: 15px;
+  margin: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  border-bottom: 5px solid rgba(255, 255, 255, 255);
+  border-right: 5px solid rgba(255, 255, 255, 255);
 }
 
 .chapter-item h3 {
@@ -84,15 +114,18 @@ main {
 
 .link-button {
   display: inline-block;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-button-border);
-  border-radius: 0.25rem;
+  padding: 1rem 1rem;
+  border-radius: 2rem;
   background: var(--color-button-background);
   color: var(--color-link);
   text-decoration: none;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
 }
 
-.link-button:hover,
+.link-button:hover {
+  text-decoration: none;
+}
+
 .link-button:focus-visible {
   text-decoration: underline;
 }
@@ -110,6 +143,109 @@ main {
   }
 }
 
+.note-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: var(--space);
+  border-radius: 1rem;
+  border: 1px solid rgb(255, 255, 255);
+  background: rgba(255, 255, 255, 0.8);
+}
+
 .placeholder {
   min-height: 3rem;
+}
+
+.chapter-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.chapter-content pre {
+  overflow-x: auto;
+}
+
+.question-card {
+  display: grid;
+  gap: var(--space);
+  padding: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+}
+
+.question-card h2,
+.question-card h3,
+.question-prompt,
+.explanation-box p,
+.question-template-note {
+  margin: 0;
+}
+
+.question-template-note {
+  margin-top: 0.5rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.answer-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.answer-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-button-border);
+  border-radius: 0.25rem;
+  background: var(--color-button-background);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer-button:hover,
+.answer-button:focus-visible {
+  border-color: var(--color-link);
+}
+
+.answer-button.is-correct {
+  border-color: #287a3e;
+  background: #e8f5eb;
+}
+
+.answer-button.is-incorrect {
+  border-color: #b42318;
+  background: #fcebea;
+}
+
+.answer-feedback {
+  margin: 0;
+}
+
+.answer-feedback.is-correct {
+  color: #216e36;
+}
+
+.answer-feedback.is-incorrect {
+  color: #b42318;
+}
+
+.explanation-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: var(--space);
+  border-left: 0.25rem solid var(--color-link);
+  background: #f5f7fa;
+}
+
+.explanation-box[hidden] {
+  display: none;
+}
+
+@media (max-width: 32rem) {
+  .answer-options {
+    grid-template-columns: 1fr;
+  }
 }

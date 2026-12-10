@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,9 +23,22 @@
     </nav>
 
     <h1>第一章 筆記</h1>
-    <div id="chapter-content" data-content-type="notes" class="chapter-content">
-    </div>
-    </nav>
+    <section class="note_box">
+    <div id="chapter-content" data-content-type="notes" class="chapter-content"></div>
   </main>
+  <script id="chapter-markdown" type="text/markdown">
+    **粗體**
+~~刪除線~~
+[連結](https://link.com)
+
+# 標題
+## 副標題
+### 副標題的副標題(?)
+
+- 列
+- 點
+  </script>
+  <script src="../../../../scripts/render-chapter-content.js"></script>
+  </section>
 </body>
 </html>
