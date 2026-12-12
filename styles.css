@@ -127,7 +127,25 @@ hr.solid {
 }
 
 .link-button:focus-visible {
-  text-decoration: underline;
+  text-decoration: none;
+}
+
+.return-button {
+  display: inline-block;
+  padding: 1rem 1rem;
+  border-radius: 2rem;
+  background: var(--color-button-background);
+  color: var(--color-link);
+  text-decoration: none;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+}
+
+.return-button:hover {
+  text-decoration: none;
+}
+
+.return-button:focus-visible {
+  text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
