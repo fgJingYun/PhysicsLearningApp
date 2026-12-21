@@ -183,6 +183,20 @@ hr.solid {
   overflow-x: auto;
 }
 
+.chapter-content .markdown-table {
+  overflow-x: auto;
+}
+
+.chapter-content table {
+  border-collapse: collapse;
+}
+
+.chapter-content th,
+.chapter-content td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
+}
+
 .question-card {
   display: grid;
   gap: var(--space);

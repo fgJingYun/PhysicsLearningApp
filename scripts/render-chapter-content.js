@@ -85,6 +85,49 @@ function renderMarkdown(markdown) {
       continue;
     }
 
+    if (isTableStart(lines, index)) {
+      const headers = parseTableRow(lines[index]);
+      const alignments = parseTableRow(lines[index + 1]).map((cell) => {
+        const left = cell.startsWith(":");
+        const right = cell.endsWith(":");
+        return left && right ? "center" : right ? "right" : "left";
+      });
+      const wrapper = document.createElement("div");
+      wrapper.className = "markdown-table";
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+
+      headers.forEach((text, column) => {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.style.textAlign = alignments[column];
+        appendInlineMarkdown(cell, text);
+        headerRow.append(cell);
+      });
+      thead.append(headerRow);
+      table.append(thead);
+
+      const tbody = document.createElement("tbody");
+      index += 2;
+      while (index < lines.length && lines[index].trim() && lines[index].includes("|")) {
+        const cells = parseTableRow(lines[index]);
+        const row = document.createElement("tr");
+        headers.forEach((_, column) => {
+          const cell = document.createElement("td");
+          cell.style.textAlign = alignments[column];
+          appendInlineMarkdown(cell, cells[column] ?? "");
+          row.append(cell);
+        });
+        tbody.append(row);
+        index += 1;
+      }
+      table.append(tbody);
+      wrapper.append(table);
+      fragment.append(wrapper);
+      continue;
+    }
+
     if (/^ {0,3}>/.test(line)) {
       const quoteLines = [];
       while (index < lines.length && /^ {0,3}>/.test(lines[index])) {
@@ -120,7 +163,12 @@ function renderMarkdown(markdown) {
 
     const paragraphLines = [line.trim()];
     index += 1;
-    while (index < lines.length && lines[index].trim() && !startsMarkdownBlock(lines[index])) {
+    while (
+      index < lines.length
+      && lines[index].trim()
+      && !startsMarkdownBlock(lines[index])
+      && !isTableStart(lines, index)
+    ) {
       paragraphLines.push(lines[index].trim());
       index += 1;
     }
@@ -130,6 +178,23 @@ function renderMarkdown(markdown) {
   }
 
   return fragment;
+}
+
+function isTableStart(lines, index) {
+  if (index + 1 >= lines.length || !lines[index].includes("|")) {
+    return false;
+  }
+
+  const headers = parseTableRow(lines[index]);
+  const separators = parseTableRow(lines[index + 1]);
+  return headers.length > 0
+    && headers.length === separators.length
+    && separators.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function parseTableRow(line) {
+  const row = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+  return row.split("|").map((cell) => cell.trim());
 }
 
 function startsMarkdownBlock(line) {
