@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物理討論區 | 高一物理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="forum-page">
+  <header class="site-header">
+    <a class="site-title" href="index.html">高一 Physics</a>
+    <a class="return-button" href="index.html">返回課程</a>
+  </header>
+
+  <main>
+    <section class="forum-intro" aria-labelledby="forum-title">
+      <h1 id="forum-title">討論區</h1>
+      <a class="forum-primary-button" href="#ask-question">+ 提出問題</a>
+    </section>
+
+    <section class="forum-composer" id="ask-question" aria-labelledby="ask-title">
+      <div class="forum-section-heading">
+        <div>
+          <h2 id="ask-title">提問區</h2>
+        </div>
+      </div>
+      <div class="forum-form">
+        <label for="question-title">標題</label>
+        <input id="question-title" name="title" type="text" placeholder="想問什麼?">
+
+        <label for="question-category">選擇單元</label>
+        <select id="question-category" name="category">
+          <option>選擇相關單元</option>
+          <option>U1 科學的態度與方法</option>
+          <option>U2 物質組成與交互作用</option>
+          <option>U3 物體的運動</option>
+          <option>U4 電與磁的統一</option>
+          <option>U5 能量</option>
+          <option>U6 量子現象</option>
+        </select>
+
+        <label for="question-body">問題描述</label>
+        <textarea id="question-body" name="body" rows="4" placeholder="補充你的問題描述..."></textarea>
+        <div class="forum-compose-footer">
+          <p>!!! 目前為介面示意，未有真實功能 !!!</p>
+          <button type="button" disabled>發布問題</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="forum-discussions" aria-labelledby="discussion-heading">
+      <div class="forum-section-heading">
+        <div>
+          <h2 id="discussion-heading">最近的討論</h2>
+        </div>
+      </div>
+
+      <article class="discussion-card">
+        <div class="discussion-avatar" aria-hidden="true">林</div>
+        <div class="discussion-content">
+          <div class="discussion-meta"><span>U3 物體的運動</span><span>． 2 小時前</span></div>
+          <h3>自由落體時，質量不同的物體會同時落地嗎？</h3>
+          <p>課本說不考慮空氣阻力時加速度一樣，那如果一個是球、一個是紙張呢？</p>
+          <div class="discussion-footer"><span>由 小林 發起</span><span>◯ 8 則回覆</span><span>♡ 12</span></div>
+          <form class="discussion-reply" aria-label="回覆這個討論">
+            <label for="reply-body">回覆討論</label>
+            <textarea id="reply-body" name="reply" rows="2" placeholder="寫下你的回覆..."></textarea>
+            <div class="discussion-reply-footer">
+              <span>目前為介面示意，未有真實功能</span>
+              <button type="button" disabled>送出回覆</button>
+            </div>
+          </form>
+        </div>
+        <span class="discussion-tag">牛頓運動定律</span>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
