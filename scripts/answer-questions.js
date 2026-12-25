@@ -1,4 +1,9 @@
 for (const question of document.querySelectorAll(".question-card")) {
+  const explanationContent = question.dataset.explanation ?? "";
+  const youtubeUrlPattern = /https:\/\/www\.youtube\.com\/watch\?v=[\w-]+(?:&[^\s<>"']*)?/g;
+  const videoUrls = [...explanationContent.matchAll(youtubeUrlPattern)].map(
+    ([url]) => url,
+  );
   const buttons = [...question.querySelectorAll(".answer-button")];
   const correctAnswers = question.dataset.correctAnswer
     ?.split(",")
@@ -16,6 +21,16 @@ for (const question of document.querySelectorAll(".question-card")) {
 
   if (!buttons.length || !feedback || !explanation || !explanationText) {
     throw new Error("Question is missing its answer buttons, feedback, or explanation elements.");
+  }
+
+  for (const url of videoUrls) {
+    const videoLink = document.createElement("a");
+    videoLink.className = "link-button video-link-button";
+    videoLink.href = url;
+    videoLink.target = "_blank";
+    videoLink.rel = "noopener noreferrer";
+    videoLink.textContent = "觀看影片詳解";
+    explanation.append(videoLink);
   }
 
   for (const button of buttons) {
@@ -74,7 +89,10 @@ for (const question of document.querySelectorAll(".question-card")) {
       feedback.classList.toggle("is-correct", isCorrect);
       feedback.classList.toggle("is-incorrect", !isCorrect);
       feedback.hidden = false;
-      explanationText.textContent = question.dataset.explanation;
+      explanationText.textContent = explanationContent
+        .replace(youtubeUrlPattern, "")
+        .replace(/影片詳解：\s*/g, "")
+        .trim();
       explanation.hidden = false;
     });
   }

@@ -324,6 +324,10 @@ hr.solid {
   display: none;
 }
 
+.video-link-button {
+  justify-self: start;
+}
+
 .home-forum-link {
   margin-top: 1.5rem;
   text-align: center;
